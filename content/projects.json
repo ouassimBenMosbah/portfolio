@@ -1,0 +1,69 @@
+{
+  "$schema": "./schema/projects.schema.json",
+  "items": [
+    {
+      "id": "self-service-bicycles",
+      "title": "Self-service bicycles",
+      "featured": true,
+      "year": null,
+      "summary": {
+        "fr": "Une interface interactive de disponibilité des vélos en libre-service dans la ville de Clermont-Ferrand.",
+        "en": "An interactive map of self-service bike availability in Clermont-Ferrand."
+      },
+      "description": {
+        "fr": "Self-Service Bicycles est une application web permettant d'afficher en temps réel la disponibilité des vélos et des places dans les stations en libre-service via l'API JCDecaux. Développée avec Angular, elle utilise un serveur proxy pour contourner les restrictions CORS. Ce projet met en avant mes compétences en intégration d'API, en gestion d'état et en développement front-end structuré.",
+        "en": "Self-Service Bicycles is a web app showing real-time bike and dock availability at self-service stations through the JCDecaux API. Built with Angular, it uses a proxy server to work around CORS restrictions. It highlights my skills in API integration, state management and structured front-end development."
+      },
+      "skills": ["Angular", "Proxy / CORS", "Interactive map", "API integration", "State management"],
+      "links": {
+        "code": "https://github.com/ouassimBenMosbah/self-service-bicycles",
+        "demo": "https://ouassimbenmosbah.github.io/self-service-bicycles",
+        "preview": "https://github.com/ouassimBenMosbah/self-service-bicycles/raw/master/src/assets/images/demo.gif"
+      },
+      "tags": ["side-project", "api", "maps"]
+    },
+    {
+      "id": "short-reckonings",
+      "title": "Short reckonings",
+      "featured": true,
+      "year": null,
+      "summary": {
+        "fr": "Application répliquant les fonctionnalités de Tricount.",
+        "en": "A shared-expenses app with Tricount-like features."
+      },
+      "description": {
+        "fr": "Short Reckonings est une application web permettant de centraliser des dépenses communes et de simplifier le remboursement entre participants, à la manière de Tricount. Développée avec Angular, Material Design, Jest et Cypress, elle met en avant mes compétences en algorithmie et en développement front-end structuré et testé.",
+        "en": "Short Reckonings is a web app that centralises shared expenses and simplifies settling up between participants, in the spirit of Tricount. Built with Angular, Material Design, Jest and Cypress, it highlights my skills in algorithms and in structured, well-tested front-end development."
+      },
+      "skills": ["Angular", "Algorithms", "Angular Material", "Jest", "Cypress"],
+      "links": {
+        "code": "https://github.com/ouassimBenMosbah/short-reckonings",
+        "demo": "https://ouassimbenmosbah.github.io/short-reckonings",
+        "preview": "https://raw.githubusercontent.com/ouassimBenMosbah/short-reckonings/master/src/assets/demo.gif"
+      },
+      "tags": ["side-project", "algorithms", "testing"]
+    },
+    {
+      "id": "portfolio",
+      "title": "Portfolio",
+      "featured": false,
+      "year": null,
+      "summary": {
+        "fr": "Une vitrine de mes projets, compétences et expériences, mettant en valeur mon expertise dans le développement front-end.",
+        "en": "A showcase of my projects, skills and experience, highlighting my front-end expertise."
+      },
+      "description": {
+        "fr": "Ce projet est le site que vous consultez actuellement. Conçu pour présenter mes projets, compétences et parcours professionnel, il a été développé en Angular et testé avec Jest.",
+        "en": "This is the site you are currently browsing. Designed to present my projects, skills and career, it was built with Angular and tested with Jest."
+      },
+      "skills": ["Angular", "Design", "Jest"],
+      "links": {
+        "code": "https://github.com/ouassimBenMosbah/portfolio",
+        "demo": null,
+        "preview": null
+      },
+      "tags": ["side-project", "meta"]
+    }
+  ],
+  "moreUrl": "https://github.com/ouassimBenMosbah"
+}
