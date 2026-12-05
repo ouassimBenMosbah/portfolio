@@ -1,0 +1,34 @@
+{
+  "$schema": "./schema/skills.schema.json",
+  "groups": [
+    {
+      "id": "frontend",
+      "label": { "fr": "Front-end", "en": "Front-end" },
+      "items": [
+        { "name": "Angular", "level": null, "since": "2018" },
+        { "name": "TypeScript", "level": null, "since": "2018" },
+        { "name": "RxJS", "level": null, "since": "2018" },
+        { "name": "NgRx", "level": null, "since": null },
+        { "name": "Angular Material", "level": null, "since": null }
+      ]
+    },
+    {
+      "id": "backend",
+      "label": { "fr": "Back-end", "en": "Back-end" },
+      "items": [
+        { "name": "Node.js", "level": null, "since": null },
+        { "name": "NestJS", "level": null, "since": null },
+        { "name": "TypeORM", "level": null, "since": null }
+      ]
+    },
+    {
+      "id": "tooling",
+      "label": { "fr": "Outillage et tests", "en": "Tooling and testing" },
+      "items": [
+        { "name": "Nx", "level": null, "since": null },
+        { "name": "Jest", "level": null, "since": null },
+        { "name": "Cypress", "level": null, "since": null }
+      ]
+    }
+  ]
+}

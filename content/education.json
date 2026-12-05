@@ -1,0 +1,21 @@
+{
+  "$schema": "./schema/education.schema.json",
+  "items": [
+    {
+      "id": "polytech-montpellier",
+      "degree": { "fr": "Ingénieur en informatique et gestion", "en": "Engineering degree in Computer Science and Management" },
+      "school": "Polytech Montpellier",
+      "location": "Montpellier",
+      "startYear": 2014,
+      "endYear": 2018
+    },
+    {
+      "id": "master-sief",
+      "degree": { "fr": "Master en système d'information économique et financier", "en": "Master's degree in Economic and Financial Information Systems" },
+      "school": "Université de Montpellier",
+      "location": "Montpellier",
+      "startYear": 2017,
+      "endYear": 2018
+    }
+  ]
+}

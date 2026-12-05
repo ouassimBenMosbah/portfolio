@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "personas.schema.json",
+  "title": "personas",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "_note": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "$ref": "common.schema.json#/$defs/localized"
+          },
+          "goal": {
+            "$ref": "common.schema.json#/$defs/localized"
+          },
+          "emphasis": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "suggestedQuestions": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/localized"
+            }
+          },
+          "promptHint": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "goal",
+          "emphasis",
+          "suggestedQuestions",
+          "promptHint"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false
+}

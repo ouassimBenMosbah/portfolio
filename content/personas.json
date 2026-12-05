@@ -1,0 +1,130 @@
+{
+  "$schema": "./schema/personas.schema.json",
+  "_note": "Proposition de départ, à valider. Sert à adapter l'accueil, l'ordre des contenus et le prompt de l'agent (affiché via « voir le prompt »).",
+  "items": [
+    {
+      "id": "recruiter",
+      "label": {
+        "fr": "Recruteur·se",
+        "en": "Recruiter"
+      },
+      "goal": {
+        "fr": "Vérifier vite l'adéquation à un poste.",
+        "en": "Quickly check fit for a role."
+      },
+      "emphasis": [
+        "experiences",
+        "skills",
+        "availability",
+        "resume"
+      ],
+      "suggestedQuestions": [
+        {
+          "fr": "Résume le parcours d'Ouassim en 30 secondes",
+          "en": "Summarise Ouassim's career in 30 seconds"
+        },
+        {
+          "fr": "Ouassim est-il disponible, et à quelles conditions ?",
+          "en": "Is Ouassim available, and on what terms?"
+        },
+        {
+          "fr": "Génère un CV adapté à mon offre",
+          "en": "Generate a CV tailored to my job offer"
+        }
+      ],
+      "promptHint": "Réponses courtes, factuelles, orientées adéquation au poste. Proposer le CV et le contact."
+    },
+    {
+      "id": "cto",
+      "label": {
+        "fr": "CTO / Lead tech",
+        "en": "CTO / Tech lead"
+      },
+      "goal": {
+        "fr": "Évaluer la profondeur technique et la façon de travailler.",
+        "en": "Assess technical depth and ways of working."
+      },
+      "emphasis": [
+        "opinions",
+        "experiences",
+        "projects"
+      ],
+      "suggestedQuestions": [
+        {
+          "fr": "Comment Ouassim aborde-t-il la performance front ?",
+          "en": "How does Ouassim approach front-end performance?"
+        },
+        {
+          "fr": "Quelle architecture pour une grosse app Angular ?",
+          "en": "Which architecture for a large Angular app?"
+        },
+        {
+          "fr": "Comment Ouassim travaille-t-il avec le back et le design ?",
+          "en": "How does Ouassim work with back-end and design?"
+        }
+      ],
+      "promptHint": "Ton pair à pair, argumenté, s'appuyer sur opinions.json et les missions. Ne rien inventer."
+    },
+    {
+      "id": "developer",
+      "label": {
+        "fr": "Dev",
+        "en": "Developer"
+      },
+      "goal": {
+        "fr": "Voir le code et les choix techniques.",
+        "en": "See the code and technical choices."
+      },
+      "emphasis": [
+        "projects",
+        "opinions"
+      ],
+      "suggestedQuestions": [
+        {
+          "fr": "Montre-moi le code de ce site",
+          "en": "Show me this site's source code"
+        },
+        {
+          "fr": "Comment l'agent de ce site fonctionne-t-il ?",
+          "en": "How does this site's agent work?"
+        },
+        {
+          "fr": "Quel est le projet perso le plus intéressant d'Ouassim ?",
+          "en": "What is Ouassim's most interesting side project?"
+        }
+      ],
+      "promptHint": "Ton détendu et technique, liens vers le code, transparence sur le fonctionnement du site (prompt, MCP, llms.txt)."
+    },
+    {
+      "id": "client",
+      "label": {
+        "fr": "Client freelance",
+        "en": "Freelance client"
+      },
+      "goal": {
+        "fr": "Savoir si Ouassim peut livrer son projet.",
+        "en": "Know whether Ouassim can deliver their project."
+      },
+      "emphasis": [
+        "projects",
+        "availability",
+        "contact"
+      ],
+      "suggestedQuestions": [
+        {
+          "fr": "Ouassim peut-il refaire le front de mon application ?",
+          "en": "Can Ouassim rebuild my application's front-end?"
+        },
+        {
+          "fr": "Comment se passe une mission avec Ouassim ?",
+          "en": "What is a project with Ouassim like?"
+        },
+        {
+          "fr": "Je veux décrire mon projet à Ouassim",
+          "en": "I want to describe my project to Ouassim"
+        }
+      ],
+      "promptHint": "Ton orienté résultat et accompagnement, mener vers le contact assisté."
+    }
+  ]
+}

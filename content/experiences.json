@@ -1,0 +1,43 @@
+{
+  "$schema": "./schema/experiences.schema.json",
+  "items": [
+    {
+      "id": "perfect-memory",
+      "company": "Perfect Memory",
+      "companyUrl": null,
+      "role": { "fr": "Développeur front-end", "en": "Front-end developer" },
+      "location": "Clermont-Ferrand",
+      "start": "2021-09",
+      "end": null,
+      "contractType": null,
+      "missions": [
+        { "fr": "Développement et maintenance de sites web.", "en": "Development and maintenance of web applications." },
+        { "fr": "Optimisation continue des performances front-end dans un cadre exigeant.", "en": "Continuous front-end performance optimisation in a demanding context." },
+        { "fr": "Définition et cadrage de la faisabilité des solutions envisagées.", "en": "Scoping and assessing the feasibility of proposed solutions." },
+        { "fr": "Étroite collaboration avec les équipes back-end et design.", "en": "Close collaboration with back-end and design teams." },
+        { "fr": "Participation aux processus de définition des besoins fonctionnels.", "en": "Involvement in defining functional requirements." },
+        { "fr": "Participation au processus de recrutement.", "en": "Involvement in the hiring process." }
+      ],
+      "achievements": [],
+      "tech": ["Angular", "TypeScript", "RxJS", "NestJS", "Nx", "Jest"]
+    },
+    {
+      "id": "cellance",
+      "company": "Cellance",
+      "companyUrl": null,
+      "role": { "fr": "Développeur full-stack", "en": "Full-stack developer" },
+      "location": "Lyon",
+      "start": "2018-02",
+      "end": "2021-08",
+      "contractType": null,
+      "missions": [
+        { "fr": "Développement d'applications web.", "en": "Web application development." },
+        { "fr": "Participation aux processus de définition des besoins fonctionnels et des choix technologiques des applications.", "en": "Involvement in defining functional requirements and technology choices." },
+        { "fr": "Participation active auprès des clients.", "en": "Active, client-facing role." },
+        { "fr": "Formation technique des équipes.", "en": "Technical training of teams." }
+      ],
+      "achievements": [],
+      "tech": ["Angular", "TypeScript", "RxJS", "NgRx", "NestJS", "Node.js", "TypeORM", "Cypress"]
+    }
+  ]
+}
