@@ -35,3 +35,7 @@ Validation : `pip install jsonschema && python3 scripts/validate_content.py` (sc
 9. **Téléphone** : il est public sur le site actuel. À confirmer s'il doit rester visible et être donné par l'agent.
 10. **URL LinkedIn** : reconstruite à partir du pseudo du CV, à vérifier.
 11. **Personas** : proposition de départ, à valider (libellés, questions suggérées, ton).
+
+## Décisions de conception (validées par Ouassim le 7 décembre 2026)
+- **Voix** : l'IA parle à la première personne, comme Ouassim (« je », jamais « il »). Une mention discrète indique que les réponses sont générées par une IA.
+- **Changement de profil** : une animation courte (moins d'une seconde) donne l'impression que le site se reconstruit : chaque bloc apparaît en gris puis se dévoile, en cascade. Désactivée si l'utilisateur a demandé moins d'animations.
