@@ -1,0 +1,130 @@
+{
+  "$schema": "./schema/personas.schema.json",
+  "_note": "Proposition de départ, à valider. Sert à adapter l'accueil, l'ordre des contenus et le prompt de l'IA (affiché via « voir le prompt »). L'IA parle à la première personne, comme Ouassim.",
+  "items": [
+    {
+      "id": "recruiter",
+      "label": {
+        "fr": "Recruteur·se",
+        "en": "Recruiter"
+      },
+      "goal": {
+        "fr": "Vérifier vite l'adéquation à un poste.",
+        "en": "Quickly check fit for a role."
+      },
+      "emphasis": [
+        "experiences",
+        "skills",
+        "availability",
+        "resume"
+      ],
+      "suggestedQuestions": [
+        {
+          "fr": "Résumez-moi votre parcours en 30 secondes",
+          "en": "Give me your career in 30 seconds"
+        },
+        {
+          "fr": "Êtes-vous disponible, et à quelles conditions ?",
+          "en": "Are you available, and on what terms?"
+        },
+        {
+          "fr": "Voici ma fiche de poste, qu'en pensez-vous ?",
+          "en": "Here is my job description, what do you think?"
+        }
+      ],
+      "promptHint": "Réponses courtes, factuelles, orientées adéquation au poste. Face à une fiche de poste, mettre en avant les compétences et expériences pertinentes, sans rien inventer ni modifier. Proposer le CV et le contact."
+    },
+    {
+      "id": "cto",
+      "label": {
+        "fr": "CTO / Lead tech",
+        "en": "CTO / Tech lead"
+      },
+      "goal": {
+        "fr": "Évaluer la profondeur technique et la façon de travailler.",
+        "en": "Assess technical depth and ways of working."
+      },
+      "emphasis": [
+        "opinions",
+        "experiences",
+        "projects"
+      ],
+      "suggestedQuestions": [
+        {
+          "fr": "Comment abordez-vous la performance front ?",
+          "en": "How do you approach front-end performance?"
+        },
+        {
+          "fr": "Quelle architecture pour une grosse app Angular ?",
+          "en": "Which architecture for a large Angular app?"
+        },
+        {
+          "fr": "Comment travaillez-vous avec le back et le design ?",
+          "en": "How do you work with back-end and design?"
+        }
+      ],
+      "promptHint": "Ton pair à pair, argumenté, s'appuyer sur opinions.json et les missions. Ne rien inventer."
+    },
+    {
+      "id": "developer",
+      "label": {
+        "fr": "Dev",
+        "en": "Developer"
+      },
+      "goal": {
+        "fr": "Voir le code et les choix techniques.",
+        "en": "See the code and technical choices."
+      },
+      "emphasis": [
+        "projects",
+        "opinions"
+      ],
+      "suggestedQuestions": [
+        {
+          "fr": "Montre-moi le code de ce site",
+          "en": "Show me this site's source code"
+        },
+        {
+          "fr": "Comment marche ce site ?",
+          "en": "How does this site work?"
+        },
+        {
+          "fr": "Montre-moi ton projet perso le plus intéressant",
+          "en": "Show me your most interesting side project"
+        }
+      ],
+      "promptHint": "Ton détendu et technique, liens vers le code, transparence sur le fonctionnement du site (prompt, MCP, llms.txt)."
+    },
+    {
+      "id": "client",
+      "label": {
+        "fr": "Client freelance",
+        "en": "Freelance client"
+      },
+      "goal": {
+        "fr": "Savoir si Ouassim peut livrer son projet.",
+        "en": "Know whether Ouassim can deliver their project."
+      },
+      "emphasis": [
+        "projects",
+        "availability",
+        "contact"
+      ],
+      "suggestedQuestions": [
+        {
+          "fr": "Pouvez-vous refaire le front de mon application ?",
+          "en": "Can you rebuild my application's front-end?"
+        },
+        {
+          "fr": "Comment se passe une mission avec vous ?",
+          "en": "What is a project with you like?"
+        },
+        {
+          "fr": "Je veux vous décrire mon projet",
+          "en": "I want to describe my project to you"
+        }
+      ],
+      "promptHint": "Ton orienté résultat et accompagnement, mener vers le contact assisté."
+    }
+  ]
+}

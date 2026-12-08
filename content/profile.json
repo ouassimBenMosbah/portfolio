@@ -1,0 +1,55 @@
+{
+  "$schema": "./schema/profile.schema.json",
+  "name": "Ouassim Ben Mosbah",
+  "headline": {
+    "fr": "Développeur front-end spécialisé en Angular",
+    "en": "Front-end developer specialised in Angular"
+  },
+  "tagline": {
+    "fr": "Du besoin à la prod : je conçois des interfaces claires, solides et maintenables.",
+    "en": "From requirements to production: I build clear, robust and maintainable interfaces."
+  },
+  "summary": {
+    "fr": "Développeur front-end depuis plus de 7 ans, j'aime créer des solutions web modernes et impactantes qui simplifient la vie des utilisateurs.",
+    "en": "Front-end developer for more than 7 years, I enjoy building modern, impactful web solutions that make users' lives easier."
+  },
+  "careerStart": "2018-02",
+  "location": {
+    "city": "Clermont-Ferrand",
+    "postalCode": "63000",
+    "country": "FR"
+  },
+  "availability": null,
+  "workModes": null,
+  "contact": {
+    "email": "ouassim@benmosbah.fr",
+    "phone": "+33626740855",
+    "phoneDisplay": "06 26 74 08 55",
+    "website": "https://ouassim.benmosbah.fr"
+  },
+  "socials": [
+    { "network": "linkedin", "handle": "ouassim-ben-mosbah", "url": "https://www.linkedin.com/in/ouassim-ben-mosbah" },
+    { "network": "github", "handle": "ouassimBenMosbah", "url": "https://github.com/ouassimBenMosbah" }
+  ],
+  "picture": "/assets/images/profile-picture.jpeg",
+  "languages": [
+    { "name": { "fr": "Français", "en": "French" }, "level": { "fr": "Langue maternelle", "en": "Native" } },
+    { "name": { "fr": "Anglais", "en": "English" }, "level": { "fr": "Courant", "en": "Fluent" }, "certification": "TOEIC 930/990" }
+  ],
+  "strengths": [
+    { "fr": "Autonomie", "en": "Autonomy" },
+    { "fr": "Capacité d'adaptation", "en": "Adaptability" },
+    { "fr": "Curiosité", "en": "Curiosity" },
+    { "fr": "Force de proposition", "en": "Proactive, brings ideas" },
+    { "fr": "Capacité d'organisation", "en": "Organisation skills" }
+  ],
+  "interests": [
+    { "fr": "Nouvelles technologies (blockchain, cryptomonnaie)", "en": "New technologies (blockchain, cryptocurrency)" },
+    { "fr": "Padel", "en": "Padel" },
+    { "fr": "Voyage", "en": "Travel" }
+  ],
+  "resumePdf": {
+    "fr": "/assets/images/resume_ouassim.pdf",
+    "en": null
+  }
+}

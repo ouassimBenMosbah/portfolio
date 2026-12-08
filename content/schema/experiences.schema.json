@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "experiences.schema.json",
+  "title": "experiences",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "_note": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "company": {
+            "type": "string"
+          },
+          "companyUrl": {
+            "oneOf": [
+              {
+                "$ref": "common.schema.json#/$defs/url"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "role": {
+            "$ref": "common.schema.json#/$defs/localized"
+          },
+          "location": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "end": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contractType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "missions": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/localized"
+            }
+          },
+          "achievements": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/localized"
+            }
+          },
+          "tech": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "company",
+          "companyUrl",
+          "role",
+          "location",
+          "start",
+          "end",
+          "contractType",
+          "missions",
+          "achievements",
+          "tech"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false
+}
