@@ -28,11 +28,11 @@
           "en": "Are you available, and on what terms?"
         },
         {
-          "fr": "Adaptez votre CV à mon offre",
-          "en": "Tailor your CV to my job offer"
+          "fr": "Voici ma fiche de poste, qu'en pensez-vous ?",
+          "en": "Here is my job description, what do you think?"
         }
       ],
-      "promptHint": "Réponses courtes, factuelles, orientées adéquation au poste. Proposer le CV et le contact."
+      "promptHint": "Réponses courtes, factuelles, orientées adéquation au poste. Face à une fiche de poste, mettre en avant les compétences et expériences pertinentes, sans rien inventer ni modifier. Proposer le CV et le contact."
     },
     {
       "id": "cto",

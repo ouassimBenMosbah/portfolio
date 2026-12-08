@@ -39,3 +39,4 @@ Validation : `pip install jsonschema && python3 scripts/validate_content.py` (sc
 ## Décisions de conception (validées par Ouassim le 7 décembre 2026)
 - **Voix** : l'IA parle à la première personne, comme Ouassim (« je », jamais « il »). Une mention discrète indique que les réponses sont générées par une IA.
 - **Changement de profil** : une animation courte (moins d'une seconde) donne l'impression que le site se reconstruit : chaque bloc apparaît en gris puis se dévoile, en cascade. Désactivée si l'utilisateur a demandé moins d'animations.
+- **Fiche de poste** : on ne parle pas de « CV adapté à l'offre » (ça laisse croire que le CV est modifié). Le visiteur partage ses besoins, et le site met en avant les compétences et expériences pertinentes, sans rien inventer.
