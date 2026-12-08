@@ -1,27 +1,33 @@
 # Portfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.1.2.
+Site de Ouassim Ben Mosbah : Angular 22 avec rendu serveur (Node/Express), en français et en anglais.
 
-## Development server
+## Structure
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- `content/` : la seule source de vérité (profil, expériences, projets…), en JSON bilingue. Voir `content/README.md`.
+- `src/app/content/` : lecture et types des données.
+- `src/app/i18n/` : libellés d'interface FR/EN et gestion de la langue (`/fr/...`, `/en/...`).
+- `src/app/layout/` : en-tête, pied de page, balises SEO (titre, description, `hreflang`, canonical).
+- `src/app/pages/` : accueil, CV, projets, contact, page introuvable.
+- `src/server.ts` : serveur Express. L'API de l'agent IA viendra ici.
 
-## Code scaffolding
+Toutes les pages sont prérendues au build dans les deux langues : elles fonctionnent sans JavaScript.
+Le formulaire de contact est un simple `POST` HTML vers Formcarry.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Commandes
 
-## Build
+```bash
+npm install
+npm start                  # dev sur http://localhost:4200
+npm run test:ci            # tests (Vitest)
+npm run build              # build + prérendu dans dist/portfolio
+npm run serve:ssr          # sert le build sur http://localhost:4000
+npm run validate:content   # valide content/*.json (pip install jsonschema)
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/portfolio` directory.
+Les hôtes acceptés par le serveur sont listés dans `angular.json` (`security.allowedHosts`).
 
-## Running unit tests
+## Déploiement
 
-Run `ng test` to execute the unit tests via [Jest](https://jestjs.io/fr/).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+L'ancien workflow `deploy.yml` (FTP OVH, sur tag `v*`) ne correspond plus à ce build : ne pas pousser de tag
+avant la mise en place du déploiement sur le VPS.

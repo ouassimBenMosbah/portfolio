@@ -1,0 +1,59 @@
+<a class="skip-link" href="#main">{{ i18n.t(ui.skipToContent) }}</a>
+
+<header class="site-header">
+  <div class="site-header__id">
+    <a class="wordmark" [routerLink]="base()">{{ profile.name }}</a>
+    <span class="site-header__headline">{{ i18n.t(profile.headline) }}</span>
+  </div>
+  <nav class="site-nav" [attr.aria-label]="i18n.t(ui.mainNav)">
+    <a
+      [routerLink]="base()"
+      routerLinkActive="is-active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+      >{{ i18n.t(ui.nav.home) }}</a
+    >
+    <a [routerLink]="[base(), 'cv']" routerLinkActive="is-active" ariaCurrentWhenActive="page">{{
+      i18n.t(ui.nav.resume)
+    }}</a>
+    <a
+      [routerLink]="[base(), 'projects']"
+      routerLinkActive="is-active"
+      ariaCurrentWhenActive="page"
+      >{{ i18n.t(ui.nav.projects) }}</a
+    >
+    <a
+      [routerLink]="[base(), 'contact']"
+      routerLinkActive="is-active"
+      ariaCurrentWhenActive="page"
+      >{{ i18n.t(ui.nav.contact) }}</a
+    >
+    <a
+      class="lang-switch"
+      [href]="otherLangUrl()"
+      [attr.hreflang]="otherLang()"
+      [attr.lang]="otherLang()"
+      >{{ i18n.t(ui.switchTo) }}</a
+    >
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <span>{{ profile.name }}, {{ profile.location?.city }}</span>
+  <div class="site-footer__links">
+    @for (social of profile.socials; track social.network) {
+      <a [href]="social.url" rel="me">{{
+        social.network === 'github'
+          ? 'GitHub'
+          : social.network === 'linkedin'
+            ? 'LinkedIn'
+            : social.network
+      }}</a>
+    }
+    <a href="https://github.com/ouassimBenMosbah/portfolio">{{ i18n.t(ui.footer.source) }}</a>
+  </div>
+</footer>
