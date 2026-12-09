@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import {
   ActivatedRoute,
+  IsActiveMatchOptions,
   NavigationEnd,
   Router,
   RouterLink,
@@ -30,6 +31,13 @@ export class Shell {
   protected readonly i18n = inject(LangService);
   protected readonly ui = UI;
   protected readonly profile = CONTENT.profile;
+  /** Home stays active whatever the ?profil= value. */
+  protected readonly homeActive: IsActiveMatchOptions = {
+    paths: 'exact',
+    queryParams: 'ignored',
+    fragment: 'ignored',
+    matrixParams: 'ignored',
+  };
 
   private readonly url = toSignal(
     this.router.events.pipe(

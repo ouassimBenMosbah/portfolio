@@ -1,0 +1,276 @@
+.personas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 1rem var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+.personas__label {
+  font-weight: 700;
+  margin-right: 0.25rem;
+}
+.personas__hint {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.persona {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  &.is-active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--surface);
+  }
+}
+
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.conversation {
+  flex: 999 1 35rem;
+  min-width: 0;
+  padding: 3rem var(--gutter) 2rem;
+}
+.column {
+  max-width: 47.5rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.disclosure {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.about p {
+  margin-top: 0;
+}
+
+.thread {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.msg {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+.msg__text {
+  margin: 0;
+  white-space: pre-line;
+  max-width: 62ch;
+}
+.msg--user {
+  align-self: flex-end;
+  max-width: 80%;
+  background: var(--ink);
+  color: var(--surface);
+  padding: 0.75rem 1.125rem;
+  border-radius: 1.25rem 1.25rem 0.25rem 1.25rem;
+}
+.msg--notice .msg__text {
+  color: var(--muted);
+}
+.mini-timeline {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.mini-timeline span {
+  display: block;
+}
+.link-button {
+  align-self: flex-start;
+  border: 0;
+  background: none;
+  padding: 0.5rem 0;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.chip {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  &:hover:not(:disabled) {
+    background: var(--surface);
+    border-color: var(--accent);
+  }
+}
+.composer__box {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.625rem;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: 1.125rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.125rem;
+  textarea {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    padding: 0.5rem 0;
+    background: transparent;
+    field-sizing: content;
+    max-height: 12rem;
+    resize: none;
+    &:focus-visible {
+      outline: none;
+    }
+  }
+  &:focus-within {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.prompt {
+  flex: 1 1 22rem;
+  max-width: 32.5rem;
+  background: var(--ink);
+  color: #dce3f5;
+  padding: 1.5rem 2rem;
+}
+.prompt:not(.is-open) {
+  flex: 0 1 auto;
+  background: transparent;
+  padding: 1.5rem var(--gutter);
+}
+.prompt__toggle {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  .is-open & {
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+}
+.prompt__body h2 {
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin-top: 1.5rem;
+}
+.prompt__intro {
+  color: #b6c1db;
+  font-size: 0.9375rem;
+}
+.prompt__text {
+  margin: 0 0 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    0.8125rem/1.6 ui-monospace,
+    'SFMono-Regular',
+    Menlo,
+    monospace;
+}
+.prompt__text--persona {
+  background: var(--highlight);
+  color: var(--ink);
+  border-radius: 0.625rem;
+  padding: 0.875rem 1rem;
+}
+
+// "Rebuilding" animation on profile change: each block turns into a grey slab, then wipes in.
+.rbA > *,
+.rbB > *,
+.prompt__text--persona.rbA,
+.prompt__text--persona.rbB {
+  position: relative;
+}
+.rbA > *::after,
+.rbB > *::after,
+.prompt__text--persona.rbA::after,
+.prompt__text--persona.rbB::after {
+  content: '';
+  position: absolute;
+  inset: -0.25rem;
+  border-radius: 0.625rem;
+  background: var(--line);
+  transform: scaleX(0);
+  transform-origin: right;
+  pointer-events: none;
+}
+.rbA > :nth-child(2),
+.rbB > :nth-child(2) {
+  --d: 0.07s;
+}
+.rbA > :nth-child(3),
+.rbB > :nth-child(3) {
+  --d: 0.14s;
+}
+.rbA > :nth-child(n + 4),
+.rbB > :nth-child(n + 4) {
+  --d: 0.21s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rbA > *::after,
+  .prompt__text--persona.rbA::after {
+    animation: wipeA 0.42s cubic-bezier(0.6, 0, 0.2, 1) var(--d, 0s) both;
+  }
+  .rbB > *::after,
+  .prompt__text--persona.rbB::after {
+    animation: wipeB 0.42s cubic-bezier(0.6, 0, 0.2, 1) var(--d, 0s) both;
+  }
+}
+@keyframes wipeA {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes wipeB {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}

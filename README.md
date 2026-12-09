@@ -9,9 +9,10 @@ Site de Ouassim Ben Mosbah : Angular 22 avec rendu serveur (Node/Express), en fr
 - `src/app/i18n/` : libellés d'interface FR/EN et gestion de la langue (`/fr/...`, `/en/...`).
 - `src/app/layout/` : en-tête, pied de page, balises SEO (titre, description, `hreflang`, canonical).
 - `src/app/pages/` : accueil, CV, projets, contact, page introuvable.
-- `src/server.ts` : serveur Express. L'API de l'agent IA viendra ici.
+- `src/app/chat/` : le prompt (construit depuis `content/`, identique côté serveur et dans « Voir le prompt »), le découpage des réponses en cartes, le service de conversation.
+- `src/server.ts` et `src/server/` : serveur Express et API `POST /api/chat` (Claude en streaming, validation, limites).
 
-Toutes les pages sont prérendues au build dans les deux langues : elles fonctionnent sans JavaScript.
+L'accueil est rendu à chaque requête (il lit `?profil=`), les autres pages sont prérendues au build. Tout fonctionne sans JavaScript, sauf la conversation.
 Le formulaire de contact est un simple `POST` HTML vers Formcarry.
 
 ## Commandes
@@ -26,6 +27,16 @@ npm run validate:content   # valide content/*.json (pip install jsonschema)
 ```
 
 Les hôtes acceptés par le serveur sont listés dans `angular.json` (`security.allowedHosts`).
+
+## Variables d'environnement (serveur)
+
+| Variable | Rôle | Défaut |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Clé de l'API Claude. Sans elle, `/api/chat` répond 503 et la page le dit. | aucune |
+| `CHAT_MODEL` | Modèle utilisé | `claude-opus-5-5` |
+| `CHAT_LIMIT_PER_IP` | Questions par visiteur toutes les 10 minutes | 15 |
+| `CHAT_LIMIT_PER_DAY` | Questions par jour pour tout le site (plafond de dépense) | 400 |
+| `PORT` | Port du serveur | 4000 |
 
 ## Déploiement
 

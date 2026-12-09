@@ -21,6 +21,9 @@
           "label": {
             "$ref": "common.schema.json#/$defs/localized"
           },
+          "greeting": {
+            "$ref": "common.schema.json#/$defs/localized"
+          },
           "goal": {
             "$ref": "common.schema.json#/$defs/localized"
           },
@@ -43,6 +46,7 @@
         "required": [
           "id",
           "label",
+          "greeting",
           "goal",
           "emphasis",
           "suggestedQuestions",

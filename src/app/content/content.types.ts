@@ -85,6 +85,7 @@ export interface Opinion {
 export interface Persona {
   id: string;
   label: Localized;
+  greeting: Localized;
   goal: Localized;
   emphasis: string[];
   suggestedQuestions: Localized[];

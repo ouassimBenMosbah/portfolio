@@ -6,6 +6,7 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { chatApi } from './server/chat-api';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -13,16 +14,22 @@ const app = express();
 const angularApp = new AngularNodeAppEngine();
 
 /**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
+ * Behind the VPS reverse proxy, trust it for the visitor IP (used by rate limiting).
  */
+app.set('trust proxy', 'loopback');
+
+/**
+ * Chat API: Claude answers as Ouassim, from the content files.
+ * Needs ANTHROPIC_API_KEY on the server; without it the endpoint answers 503.
+ */
+app.use(
+  chatApi({
+    apiKey: process.env['ANTHROPIC_API_KEY'],
+    model: process.env['CHAT_MODEL'],
+    perIpPer10Min: Number(process.env['CHAT_LIMIT_PER_IP']) || undefined,
+    perDay: Number(process.env['CHAT_LIMIT_PER_DAY']) || undefined,
+  }),
+);
 
 /**
  * Serve static files from /browser

@@ -19,7 +19,22 @@ describe('routes', () => {
 
   it('redirects / to French', async () => {
     await harness.navigateByUrl('/');
-    expect(text('h1')).toContain('Du besoin à la prod');
+    expect(text('h1')).toBe(
+      "Bonjour, moi c'est Ouassim. Partagez-moi vos besoins, je vous détaille mon expertise sur le sujet.",
+    );
+  });
+
+  it('adapts the home page to the visitor profile', async () => {
+    await harness.navigateByUrl('/en?profil=developer');
+    expect(text('h1')).toBe("Hey, I'm Ouassim. Want to see some code, or how this site works?");
+    const active = (harness.routeNativeElement as HTMLElement).querySelector('.persona.is-active');
+    expect(active?.textContent?.trim()).toBe('Developer');
+    expect(text('.prompt__text--persona')).toContain('Profil choisi : Dev');
+  });
+
+  it('falls back to the recruiter profile for an unknown value', async () => {
+    await harness.navigateByUrl('/fr?profil=nope');
+    expect(text('.persona.is-active')).toBe('Recruteur·se');
   });
 
   it('renders the resume in English and sets lang and title', async () => {

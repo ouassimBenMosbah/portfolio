@@ -8,6 +8,10 @@
         "fr": "Recruteur·se",
         "en": "Recruiter"
       },
+      "greeting": {
+        "fr": "Bonjour, moi c'est Ouassim. Partagez-moi vos besoins, je vous détaille mon expertise sur le sujet.",
+        "en": "Hi, I'm Ouassim. Tell me what you need, and I'll walk you through my expertise on it."
+      },
       "goal": {
         "fr": "Vérifier vite l'adéquation à un poste.",
         "en": "Quickly check fit for a role."
@@ -40,6 +44,10 @@
         "fr": "CTO / Lead tech",
         "en": "CTO / Tech lead"
       },
+      "greeting": {
+        "fr": "Bonjour, moi c'est Ouassim. Parlons architecture, performance et façon de travailler.",
+        "en": "Hi, I'm Ouassim. Let's talk architecture, performance and ways of working."
+      },
       "goal": {
         "fr": "Évaluer la profondeur technique et la façon de travailler.",
         "en": "Assess technical depth and ways of working."
@@ -71,6 +79,10 @@
         "fr": "Dev",
         "en": "Developer"
       },
+      "greeting": {
+        "fr": "Salut, moi c'est Ouassim. Tu veux voir du code, ou comprendre comment ce site marche ?",
+        "en": "Hey, I'm Ouassim. Want to see some code, or how this site works?"
+      },
       "goal": {
         "fr": "Voir le code et les choix techniques.",
         "en": "See the code and technical choices."
@@ -100,6 +112,10 @@
       "label": {
         "fr": "Client freelance",
         "en": "Freelance client"
+      },
+      "greeting": {
+        "fr": "Bonjour, moi c'est Ouassim. Dites-moi ce que vous voulez construire, je vous dis comment je peux le livrer.",
+        "en": "Hi, I'm Ouassim. Tell me what you want to build, and I'll tell you how I can deliver it."
       },
       "goal": {
         "fr": "Savoir si Ouassim peut livrer son projet.",
