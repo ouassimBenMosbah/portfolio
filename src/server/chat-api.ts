@@ -42,8 +42,8 @@ export function chatApi(options: ChatApiOptions, client?: Anthropic): Router {
   const anthropic =
     client ?? (options.apiKey ? new Anthropic({ apiKey: options.apiKey, maxRetries: 1 }) : null);
   const limiter = new RateLimiter(
-    { max: options.perIpPer10Min ?? 15, windowMs: 10 * 60 * 1000 },
-    options.perDay ?? 400,
+    { max: options.perIpPer10Min ?? 8, windowMs: 10 * 60 * 1000 },
+    options.perDay ?? 150,
   );
 
   router.post('/api/chat', express.json({ limit: '64kb' }), async (req, res) => {

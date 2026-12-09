@@ -146,3 +146,16 @@ describe('RateLimiter', () => {
     expect(limiter.take('c')).toBeNull();
   });
 });
+
+describe('default limits', () => {
+  it('allows 8 questions per visitor every 10 minutes', async () => {
+    const { client } = fakeClient(['ok']);
+    const started = await start(chatApi({}, client));
+    try {
+      for (let i = 0; i < 8; i++) expect((await post(started.url, body())).status).toBe(200);
+      expect((await post(started.url, body())).status).toBe(429);
+    } finally {
+      started.server.close();
+    }
+  });
+});

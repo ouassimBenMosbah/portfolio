@@ -34,8 +34,8 @@ Les hôtes acceptés par le serveur sont listés dans `angular.json` (`security.
 |---|---|---|
 | `ANTHROPIC_API_KEY` | Clé de l'API Claude. Sans elle, `/api/chat` répond 503 et la page le dit. | aucune |
 | `CHAT_MODEL` | Modèle utilisé | `claude-opus-5-5` |
-| `CHAT_LIMIT_PER_IP` | Questions par visiteur toutes les 10 minutes | 15 |
-| `CHAT_LIMIT_PER_DAY` | Questions par jour pour tout le site (plafond de dépense) | 400 |
+| `CHAT_LIMIT_PER_IP` | Questions par visiteur toutes les 10 minutes | 8 |
+| `CHAT_LIMIT_PER_DAY` | Questions par jour pour tout le site (plafond de dépense) | 150 |
 | `PORT` | Port du serveur | 4000 |
 
 ## Déploiement
