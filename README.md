@@ -40,5 +40,4 @@ Les hôtes acceptés par le serveur sont listés dans `angular.json` (`security.
 
 ## Déploiement
 
-L'ancien workflow `deploy.yml` (FTP OVH, sur tag `v*`) ne correspond plus à ce build : ne pas pousser de tag
-avant la mise en place du déploiement sur le VPS.
+Sur le VPS, avec Caddy et un service systemd, via le workflow *Deploy to VPS* (manuel ou sur tag `v*`). Voir `deploy/README.md`.
