@@ -1,55 +1,83 @@
-<nav class="personas" [attr.aria-label]="i18n.t(ui.chat.personaNav)">
-  <span class="personas__label">{{ i18n.t(ui.chat.youAre) }}</span>
-  @for (p of personas; track p.id) {
-    <a
-      class="persona"
-      [routerLink]="base()"
-      [queryParams]="{ profil: p.id }"
-      [class.is-active]="p.id === personaId()"
-      [attr.aria-current]="p.id === personaId() ? 'true' : null"
-      >{{ i18n.t(p.label) }}</a
-    >
-  }
-  <span class="personas__hint">{{ i18n.t(ui.chat.adapts) }}</span>
-</nav>
-
-<div class="layout">
-  <section class="conversation" [attr.aria-label]="i18n.t(ui.chat.conversation)">
-    <div class="column" [class]="rebuild()">
-      <div class="intro">
-        <p class="disclosure">{{ i18n.t(ui.chat.disclosure) }}</p>
-        <h1 class="display">{{ i18n.t(persona().greeting) }}</h1>
-      </div>
-
-      @if (thread().length === 0) {
-        <div class="card about">
-          <p>{{ i18n.t(profile.summary) }}</p>
-          <div class="actions">
-            <a class="button button--primary" [routerLink]="[base(), 'cv']">{{
-              i18n.t(ui.home.seeResume)
-            }}</a>
-            <a class="button" [routerLink]="[base(), 'projects']">{{
-              i18n.t(ui.home.seeProjects)
-            }}</a>
-            <a class="button" [routerLink]="[base(), 'contact']">{{ i18n.t(ui.home.writeMe) }}</a>
-          </div>
-        </div>
+<section class="row">
+  <div class="main-col intro" [class]="rebuild()">
+    <nav class="personas" [attr.aria-label]="i18n.t(ui.chat.personaNav)">
+      <span class="personas__label">{{ i18n.t(ui.chat.youAre) }}</span>
+      @for (p of personas; track p.id) {
+        <a
+          class="persona"
+          [routerLink]="base()"
+          [queryParams]="{ profil: p.id }"
+          [class.is-active]="p.id === personaId()"
+          [attr.aria-current]="p.id === personaId() ? 'true' : null"
+          >{{ i18n.t(p.label) }}</a
+        >
       }
+    </nav>
+    <h1 class="display">{{ i18n.t(persona().greeting) }}</h1>
+  </div>
 
-      @if (thread().length > 0) {
-        <ol class="thread" aria-live="polite" [attr.aria-busy]="chat.busy()">
-          @for (message of thread(); track $index) {
-            <li [class]="'msg msg--' + message.role" [class.msg--notice]="message.notice">
-              <span class="visually-hidden"
-                >{{ i18n.t(message.role === 'user' ? ui.chat.you : ui.chat.me) }} :</span
-              >
+  <aside class="margin" [attr.aria-label]="i18n.t(ui.chat.promptTitle)">
+    <button
+      type="button"
+      class="button backstage-toggle"
+      [class.is-open]="promptOpen()"
+      [attr.aria-expanded]="promptOpen()"
+      aria-controls="prompt-persona prompt-base"
+      (click)="promptOpen.set(!promptOpen())"
+    >
+      {{ i18n.t(promptOpen() ? ui.chat.hidePrompt : ui.chat.showPrompt) }}
+    </button>
+    @if (!promptOpen()) {
+      <p class="margin__hint">{{ i18n.t(ui.chat.promptIntro) }}</p>
+    }
+    <div id="prompt-persona" class="note" [hidden]="!promptOpen()">
+      <pre class="prompt__text prompt__text--persona" [class]="rebuild()">{{
+        prompt().persona
+      }}</pre>
+      <p class="note__caption">{{ i18n.t(ui.chat.personaNote) }}</p>
+    </div>
+  </aside>
+</section>
+
+<section class="row" [attr.aria-label]="i18n.t(ui.chat.conversation)">
+  <div class="main-col conversation" [class]="rebuild()">
+    @if (thread().length === 0) {
+      <div class="about">
+        <p class="about__text">{{ i18n.t(profile.summary) }}</p>
+        <p class="about__links">
+          <a [routerLink]="[base(), 'cv']">{{ i18n.t(ui.home.seeResume) }}</a>
+          <a [routerLink]="[base(), 'projects']">{{ i18n.t(ui.home.seeProjects) }}</a>
+          <a [routerLink]="[base(), 'contact']">{{ i18n.t(ui.home.writeMe) }}</a>
+        </p>
+      </div>
+    }
+
+    @if (thread().length > 0) {
+      <ol class="thread" aria-live="polite" [attr.aria-busy]="chat.busy()">
+        @for (message of thread(); track $index) {
+          <li
+            class="msg"
+            [class.msg--user]="message.role === 'user'"
+            [class.msg--notice]="message.notice"
+          >
+            <span class="msg__who">{{
+              i18n.t(message.role === 'user' ? ui.chat.you : ui.chat.me)
+            }}</span>
+            <div class="msg__body">
               @if (message.pending && !message.content) {
-                <p class="muted">{{ i18n.t(ui.chat.thinking) }}</p>
+                <p class="msg__text msg__fresh">{{ i18n.t(ui.chat.thinking) }}</p>
               }
-              @for (segment of message.segments; track $index) {
+              @for (segment of message.segments; track $index; let last = $last) {
                 @switch (segment.kind) {
                   @case ('text') {
-                    <p class="msg__text">{{ $any(segment).text }}</p>
+                    @if (message.pending && last) {
+                      @let parts = tail($any(segment).text);
+                      <p class="msg__text">
+                        {{ parts[0] }} <span class="msg__fresh">{{ parts[1] }}</span>
+                      </p>
+                    } @else {
+                      <p class="msg__text">{{ $any(segment).text }}</p>
+                    }
                   }
                   @case ('project') {
                     <app-project-card [project]="project($any(segment).id)" />
@@ -60,7 +88,7 @@
                       <ul class="mini-timeline">
                         @for (exp of experiences; track exp.id) {
                           <li>
-                            <span class="muted small">{{ period(exp.start, exp.end) }}</span>
+                            <span class="mono muted">{{ period(exp.start, exp.end) }}</span>
                             <strong>{{ i18n.t(exp.role) }}</strong>, {{ exp.company }}
                           </li>
                         }
@@ -79,82 +107,73 @@
                   }
                 }
               }
-            </li>
-          }
-        </ol>
-        <button type="button" class="link-button" (click)="restart()">
-          {{ i18n.t(ui.chat.restart) }}
-        </button>
-      }
+            </div>
+          </li>
+        }
+      </ol>
+      <button type="button" class="link-button" (click)="restart()">
+        {{ i18n.t(ui.chat.restart) }}
+      </button>
+    }
 
-      @if (interactive() && !chat.unavailable()) {
-        <form class="composer" (submit)="submit($event)">
-          @if (thread().length === 0) {
-            <ul class="chips" [attr.aria-label]="i18n.t(ui.chat.suggestions)">
-              @for (q of persona().suggestedQuestions; track $index) {
-                <li>
-                  <button
-                    type="button"
-                    class="chip"
-                    (click)="ask(i18n.t(q))"
-                    [disabled]="chat.busy()"
-                  >
-                    {{ i18n.t(q) }}
-                  </button>
-                </li>
-              }
-            </ul>
-          }
-          <div class="composer__box">
-            <label class="visually-hidden" for="question">{{ i18n.t(ui.chat.label) }}</label>
+    @if (interactive() && !chat.unavailable()) {
+      <form class="composer" (submit)="submit($event)">
+        <div class="composer__box">
+          <label class="composer__label" for="question">{{
+            i18n.t(informal() ? ui.chat.labelInformal : ui.chat.label)
+          }}</label>
+          <div class="composer__line">
             <textarea
               #input
               id="question"
+              name="question"
               rows="1"
               maxlength="4000"
-              [placeholder]="i18n.t(ui.chat.placeholder)"
+              autocomplete="off"
+              [placeholder]="i18n.t(informal() ? ui.chat.placeholderInformal : ui.chat.placeholder)"
               [value]="question()"
               (input)="onInput($event)"
               (keydown)="onKeydown($event)"
             ></textarea>
-            <button
-              class="button button--primary"
-              type="submit"
-              [disabled]="chat.busy() || !question().trim()"
-            >
+            <button class="button button--primary" type="submit" [disabled]="chat.busy()">
               {{ i18n.t(ui.chat.send) }}
             </button>
           </div>
-        </form>
-      } @else {
-        <p class="muted small">
-          {{ i18n.t(chat.unavailable() ? ui.chat.unavailable : ui.chat.noJs) }}
-        </p>
-      }
-    </div>
-  </section>
+        </div>
+        @if (thread().length === 0) {
+          <ul class="suggestions" [attr.aria-label]="i18n.t(ui.chat.suggestions)">
+            @for (q of persona().suggestedQuestions; track $index) {
+              <li>
+                <button
+                  type="button"
+                  class="suggestion"
+                  (click)="ask(i18n.t(q))"
+                  [disabled]="chat.busy()"
+                >
+                  {{ i18n.t(q) }}
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </form>
+    } @else {
+      <p class="muted small">
+        {{ i18n.t(chat.unavailable() ? ui.chat.unavailable : ui.chat.noJs) }}
+      </p>
+    }
 
-  <aside
-    class="prompt"
-    [class.is-open]="promptOpen()"
-    [attr.aria-label]="i18n.t(ui.chat.promptTitle)"
-  >
-    <button
-      type="button"
-      class="prompt__toggle"
-      [attr.aria-expanded]="promptOpen()"
-      aria-controls="prompt-body"
-      (click)="promptOpen.set(!promptOpen())"
-    >
-      {{ i18n.t(promptOpen() ? ui.chat.hidePrompt : ui.chat.showPrompt) }}
-    </button>
-    <div id="prompt-body" class="prompt__body" [hidden]="!promptOpen()">
-      <h2>{{ i18n.t(ui.chat.promptTitle) }}</h2>
-      <p class="prompt__intro">{{ i18n.t(ui.chat.promptIntro) }}</p>
+    <p class="legend">
+      <span class="muted">{{ i18n.t(ui.chat.disclosure) }}</span>
+      <span class="legend__gen">{{ i18n.t(ui.chat.legendGen) }}</span>
+      <span class="legend__prompt">{{ i18n.t(ui.chat.legendPrompt) }}</span>
+    </p>
+  </div>
+
+  <div class="margin">
+    <div id="prompt-base" class="note" [hidden]="!promptOpen()">
       <pre class="prompt__text">{{ prompt().base }}</pre>
-      <pre class="prompt__text prompt__text--persona" [class]="rebuild()">{{
-        prompt().persona
-      }}</pre>
+      <p class="note__caption">{{ i18n.t(ui.chat.baseNote) }}</p>
     </div>
-  </aside>
-</div>
+  </div>
+</section>

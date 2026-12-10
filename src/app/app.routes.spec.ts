@@ -20,13 +20,13 @@ describe('routes', () => {
   it('redirects / to French', async () => {
     await harness.navigateByUrl('/');
     expect(text('h1')).toBe(
-      "Bonjour, moi c'est Ouassim. Partagez-moi vos besoins, je vous détaille mon expertise sur le sujet.",
+      "Bonjour, moi c’est Ouassim. Partagez-moi vos besoins, je vous détaille mon expertise sur le sujet.",
     );
   });
 
   it('adapts the home page to the visitor profile', async () => {
     await harness.navigateByUrl('/en?profil=developer');
-    expect(text('h1')).toBe("Hey, I'm Ouassim. Want to see some code, or how this site works?");
+    expect(text('h1')).toBe('Hey, I’m Ouassim. Want to see some code, or how this site works?');
     const active = (harness.routeNativeElement as HTMLElement).querySelector('.persona.is-active');
     expect(active?.textContent?.trim()).toBe('Developer');
     expect(text('.prompt__text--persona')).toContain('Profil choisi : Dev');
@@ -57,7 +57,7 @@ describe('routes', () => {
   it('lists every project', async () => {
     await harness.navigateByUrl('/en/projects');
     const titles = Array.from(
-      (harness.routeNativeElement as HTMLElement).querySelectorAll('app-project-card h3'),
+      (harness.routeNativeElement as HTMLElement).querySelectorAll('app-project-card h2'),
     ).map((h) => h.textContent?.trim());
     expect(titles).toEqual(['Self-service bicycles', 'Short reckonings', 'Portfolio']);
   });

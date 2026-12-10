@@ -1,6 +1,6 @@
 {
   "$schema": "./schema/personas.schema.json",
-  "_note": "Proposition de départ, à valider. Sert à adapter l'accueil, l'ordre des contenus et le prompt de l'IA (affiché via « voir le prompt »). L'IA parle à la première personne, comme Ouassim.",
+  "_note": "Proposition de départ, à valider. Sert à adapter l’accueil, l’ordre des contenus et le prompt de l’IA (affiché via « voir le prompt »). L’IA parle à la première personne, comme Ouassim.",
   "items": [
     {
       "id": "recruiter",
@@ -9,11 +9,11 @@
         "en": "Recruiter"
       },
       "greeting": {
-        "fr": "Bonjour, moi c'est Ouassim. Partagez-moi vos besoins, je vous détaille mon expertise sur le sujet.",
-        "en": "Hi, I'm Ouassim. Tell me what you need, and I'll walk you through my expertise on it."
+        "fr": "Bonjour, moi c’est Ouassim. Partagez-moi vos besoins, je vous détaille mon expertise sur le sujet.",
+        "en": "Hi, I’m Ouassim. Tell me what you need, and I’ll walk you through my expertise on it."
       },
       "goal": {
-        "fr": "Vérifier vite l'adéquation à un poste.",
+        "fr": "Vérifier vite l’adéquation à un poste.",
         "en": "Quickly check fit for a role."
       },
       "emphasis": [
@@ -32,7 +32,7 @@
           "en": "Are you available, and on what terms?"
         },
         {
-          "fr": "Voici ma fiche de poste, qu'en pensez-vous ?",
+          "fr": "Voici ma fiche de poste, qu’en pensez-vous ?",
           "en": "Here is my job description, what do you think?"
         }
       ],
@@ -45,8 +45,8 @@
         "en": "CTO / Tech lead"
       },
       "greeting": {
-        "fr": "Bonjour, moi c'est Ouassim. Parlons architecture, performance et façon de travailler.",
-        "en": "Hi, I'm Ouassim. Let's talk architecture, performance and ways of working."
+        "fr": "Bonjour, moi c’est Ouassim. Parlons architecture, performance et façon de travailler.",
+        "en": "Hi, I’m Ouassim. Let’s talk architecture, performance and ways of working."
       },
       "goal": {
         "fr": "Évaluer la profondeur technique et la façon de travailler.",
@@ -71,7 +71,7 @@
           "en": "How do you work with back-end and design?"
         }
       ],
-      "promptHint": "Ton pair à pair, argumenté, s'appuyer sur opinions.json et les missions. Ne rien inventer."
+      "promptHint": "Ton pair à pair, argumenté, s’appuyer sur opinions.json et les missions. Ne rien inventer."
     },
     {
       "id": "developer",
@@ -80,8 +80,8 @@
         "en": "Developer"
       },
       "greeting": {
-        "fr": "Salut, moi c'est Ouassim. Tu veux voir du code, ou comprendre comment ce site marche ?",
-        "en": "Hey, I'm Ouassim. Want to see some code, or how this site works?"
+        "fr": "Salut, moi c’est Ouassim. Tu veux voir du code, ou comprendre comment ce site marche ?",
+        "en": "Hey, I’m Ouassim. Want to see some code, or how this site works?"
       },
       "goal": {
         "fr": "Voir le code et les choix techniques.",
@@ -94,7 +94,7 @@
       "suggestedQuestions": [
         {
           "fr": "Montre-moi le code de ce site",
-          "en": "Show me this site's source code"
+          "en": "Show me this site’s source code"
         },
         {
           "fr": "Comment marche ce site ?",
@@ -114,8 +114,8 @@
         "en": "Freelance client"
       },
       "greeting": {
-        "fr": "Bonjour, moi c'est Ouassim. Dites-moi ce que vous voulez construire, je vous dis comment je peux le livrer.",
-        "en": "Hi, I'm Ouassim. Tell me what you want to build, and I'll tell you how I can deliver it."
+        "fr": "Bonjour, moi c’est Ouassim. Dites-moi ce que vous voulez construire, je vous dis comment je peux le livrer.",
+        "en": "Hi, I’m Ouassim. Tell me what you want to build, and I’ll tell you how I can deliver it."
       },
       "goal": {
         "fr": "Savoir si Ouassim peut livrer son projet.",
@@ -129,7 +129,7 @@
       "suggestedQuestions": [
         {
           "fr": "Pouvez-vous refaire le front de mon application ?",
-          "en": "Can you rebuild my application's front-end?"
+          "en": "Can you rebuild my application’s front-end?"
         },
         {
           "fr": "Comment se passe une mission avec vous ?",

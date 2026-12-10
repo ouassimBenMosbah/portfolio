@@ -14,7 +14,7 @@ export const CONTACT_FORM_ENDPOINT = 'https://formcarry.com/s/scpVq67jrLm';
       <p class="lead">{{ i18n.t(ui.contact.intro) }}</p>
 
       <div class="contact">
-        <dl class="card">
+        <dl class="details">
           <dt>{{ i18n.t(ui.contact.email) }}</dt>
           <dd>
             <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
@@ -31,8 +31,8 @@ export const CONTACT_FORM_ENDPOINT = 'https://formcarry.com/s/scpVq67jrLm';
           }
         </dl>
 
-        <form class="card form" [action]="endpoint" method="POST" accept-charset="UTF-8">
-          <h2 class="card__title">{{ i18n.t(ui.contact.formTitle) }}</h2>
+        <form class="form" [action]="endpoint" method="POST" accept-charset="UTF-8">
+          <h2 class="form__title">{{ i18n.t(ui.contact.formTitle) }}</h2>
           <label
             >{{ i18n.t(ui.contact.name) }}
             <input name="name" type="text" autocomplete="name" required />
@@ -70,13 +70,30 @@ export const CONTACT_FORM_ENDPOINT = 'https://formcarry.com/s/scpVq67jrLm';
   styles: `
     .contact {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+      gap: 3rem 5rem;
       align-items: start;
+      max-width: 62rem;
+      margin-top: 3rem;
+    }
+    .details {
+      margin: 0;
+      font-size: 1.125rem;
     }
     dt {
-      font-weight: 700;
-      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+    }
+    dd a {
+      display: inline-block;
+      padding: 0.25rem 0;
+      overflow-wrap: anywhere;
+    }
+    .form__title {
+      font-size: 1.5rem;
+      font-weight: 560;
     }
     dt:first-child {
       margin-top: 0;
@@ -96,7 +113,7 @@ export const CONTACT_FORM_ENDPOINT = 'https://formcarry.com/s/scpVq67jrLm';
       display: flex;
       flex-direction: column;
       gap: 0.375rem;
-      font-weight: 700;
+      font-weight: 600;
     }
     .button {
       align-self: flex-start;

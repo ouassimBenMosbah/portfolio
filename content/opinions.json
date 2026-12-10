@@ -1,11 +1,11 @@
 {
   "$schema": "./schema/opinions.schema.json",
-  "_note": "À remplir par Ouassim. L'agent ne doit JAMAIS inventer d'opinion : si une question n'a pas de réponse ici, il répond qu'il ne sait pas.",
+  "_note": "À remplir par Ouassim. L’agent ne doit JAMAIS inventer d’opinion : si une question n’a pas de réponse ici, il répond qu’il ne sait pas.",
   "items": [
     { "id": "why-angular", "question": { "fr": "Pourquoi Angular plutôt que React ?", "en": "Why Angular over React?" }, "answer": null },
     { "id": "testing", "question": { "fr": "Quelle est ta stratégie de tests front ?", "en": "What is your front-end testing strategy?" }, "answer": null },
-    { "id": "state-management", "question": { "fr": "Signals, NgRx ou services : comment gères-tu l'état ?", "en": "Signals, NgRx or services: how do you handle state?" }, "answer": null },
-    { "id": "ai-in-dev", "question": { "fr": "Comment utilises-tu l'IA dans ton travail de dev ?", "en": "How do you use AI in your dev work?" }, "answer": null },
+    { "id": "state-management", "question": { "fr": "Signals, NgRx ou services : comment gères-tu l’état ?", "en": "Signals, NgRx or services: how do you handle state?" }, "answer": null },
+    { "id": "ai-in-dev", "question": { "fr": "Comment utilises-tu l’IA dans ton travail de dev ?", "en": "How do you use AI in your dev work?" }, "answer": null },
     { "id": "ideal-team", "question": { "fr": "À quoi ressemble ton équipe idéale ?", "en": "What does your ideal team look like?" }, "answer": null },
     { "id": "proudest-work", "question": { "fr": "De quel travail es-tu le plus fier ?", "en": "What work are you proudest of?" }, "answer": null }
   ]

@@ -7,20 +7,28 @@ import { UI } from '../../i18n/ui';
   selector: 'app-project-card',
   template: `
     @let p = project();
-    <article class="card project" [class.project--with-preview]="!!p.links.preview">
+    <article class="project" [class.project--with-preview]="!!p.links.preview">
       @if (p.links.preview) {
-        <img
-          class="project__preview"
-          [src]="p.links.preview"
-          [alt]="i18n.t(ui.projects.preview) + ' ' + p.title"
-          loading="lazy"
-          decoding="async"
-        />
+        <div class="project__frame">
+          <img
+            class="project__preview"
+            [src]="p.links.preview"
+            [alt]="i18n.t(ui.projects.preview) + ' ' + p.title"
+            width="1200"
+            height="750"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       }
       <div class="project__body">
-        <h3 class="card__title">{{ p.title }}</h3>
+        <h2 class="project__title">{{ p.title }}</h2>
         <p>{{ i18n.t(detailed() ? p.description : p.summary) }}</p>
-        <p class="muted small">{{ p.skills.join(', ') }}</p>
+        <p class="project__skills mono muted">
+          @for (skill of p.skills; track skill) {
+            <span>{{ skill }}</span>
+          }
+        </p>
         <div class="links">
           @if (p.links.code) {
             <a [href]="p.links.code"
@@ -39,34 +47,53 @@ import { UI } from '../../i18n/ui';
   styles: `
     .project {
       display: grid;
-      overflow: hidden;
-      padding: 0;
+      gap: 1.25rem 3rem;
+      align-items: start;
     }
     .project--with-preview {
-      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    }
+    /* The previews are GIFs of various sizes: shown whole on a quiet frame, never cropped. */
+    .project__frame {
+      aspect-ratio: 16 / 10;
+      background: color-mix(in srgb, var(--ink) 6%, var(--bg));
+      display: grid;
+      place-items: center;
+      padding: 0.75rem;
     }
     .project__preview {
       width: 100%;
       height: 100%;
-      min-height: 12rem;
-      object-fit: cover;
-      background: var(--line);
+      object-fit: contain;
     }
     .project__body {
-      padding: 1.375rem 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.75rem;
+      min-width: 0;
     }
     .project__body p {
       margin: 0;
+      max-width: 60ch;
+    }
+    .project__title {
+      font-size: clamp(1.5rem, 2.4vw, 2rem);
+      font-weight: 520;
+    }
+    .project__skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.125rem;
     }
     .links {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: auto;
-      font-weight: 700;
+      gap: 0.25rem 1.5rem;
+      font-weight: 600;
+    }
+    .links a {
+      display: inline-block;
+      padding: 0.375rem 0;
     }
   `,
 })

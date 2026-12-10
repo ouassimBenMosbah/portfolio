@@ -31,7 +31,7 @@
       "end": "2021-08",
       "contractType": null,
       "missions": [
-        { "fr": "Développement d'applications web.", "en": "Web application development." },
+        { "fr": "Développement d’applications web.", "en": "Web application development." },
         { "fr": "Participation aux processus de définition des besoins fonctionnels et des choix technologiques des applications.", "en": "Involvement in defining functional requirements and technology choices." },
         { "fr": "Participation active auprès des clients.", "en": "Active, client-facing role." },
         { "fr": "Formation technique des équipes.", "en": "Technical training of teams." }

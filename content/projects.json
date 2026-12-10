@@ -11,7 +11,7 @@
         "en": "An interactive map of self-service bike availability in Clermont-Ferrand."
       },
       "description": {
-        "fr": "Self-Service Bicycles est une application web permettant d'afficher en temps réel la disponibilité des vélos et des places dans les stations en libre-service via l'API JCDecaux. Développée avec Angular, elle utilise un serveur proxy pour contourner les restrictions CORS. Ce projet met en avant mes compétences en intégration d'API, en gestion d'état et en développement front-end structuré.",
+        "fr": "Self-Service Bicycles est une application web permettant d’afficher en temps réel la disponibilité des vélos et des places dans les stations en libre-service via l’API JCDecaux. Développée avec Angular, elle utilise un serveur proxy pour contourner les restrictions CORS. Ce projet met en avant mes compétences en intégration d’API, en gestion d’état et en développement front-end structuré.",
         "en": "Self-Service Bicycles is a web app showing real-time bike and dock availability at self-service stations through the JCDecaux API. Built with Angular, it uses a proxy server to work around CORS restrictions. It highlights my skills in API integration, state management and structured front-end development."
       },
       "skills": ["Angular", "Proxy / CORS", "Interactive map", "API integration", "State management"],

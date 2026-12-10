@@ -1,5 +1,7 @@
 import {
   Component,
+  DOCUMENT,
+  DestroyRef,
   ElementRef,
   afterNextRender,
   computed,
@@ -27,6 +29,8 @@ import { ProjectCard } from '../projects/project-card';
 
 /** Query parameter holding the visitor profile, so the choice works without JavaScript too. */
 export const PERSONA_PARAM = 'profil';
+/** How many of the latest streamed words are shown as "being written". */
+const FRESH_WORDS = 6;
 
 @Component({
   selector: 'app-home-page',
@@ -66,6 +70,8 @@ export class HomePage {
   /** The composer needs JavaScript: it only appears once the page runs in the browser. */
   protected readonly interactive = signal(false);
   protected readonly question = signal('');
+  /** The developer profile is spoken to informally ("tu") in French. */
+  protected readonly informal = computed(() => this.personaId() === 'developer');
 
   protected readonly thread = computed(() =>
     this.chat.messages().map((message) => ({
@@ -81,6 +87,11 @@ export class HomePage {
 
   constructor() {
     afterNextRender(() => this.interactive.set(true));
+
+    // Backstage mode turns the whole page navy: the class lives on <html> so header and footer follow.
+    const root = inject(DOCUMENT).documentElement;
+    effect(() => root.classList.toggle('coulisses', this.promptOpen()));
+    inject(DestroyRef).onDestroy(() => root.classList.remove('coulisses'));
 
     let previous: PersonaId | null = null;
     effect(() => {
@@ -102,6 +113,13 @@ export class HomePage {
     return `${formatYearMonth(start, lang)} – ${end ? formatYearMonth(end, lang) : this.i18n.t(UI.resume.present)}`;
   }
 
+  /** Splits a streaming answer: the last words stay "fresh" (monospace, blue) until more text arrives. */
+  protected tail(text: string): [string, string] {
+    const words = text.split(' ');
+    const cut = Math.max(0, words.length - FRESH_WORDS);
+    return [words.slice(0, cut).join(' '), words.slice(cut).join(' ')];
+  }
+
   protected ask(text: string): void {
     void this.chat.send(text, this.personaId(), this.i18n.current());
   }
@@ -109,7 +127,11 @@ export class HomePage {
   protected submit(event: Event): void {
     event.preventDefault();
     const text = this.question();
-    if (!text.trim() || this.chat.busy()) return;
+    if (this.chat.busy()) return;
+    if (!text.trim()) {
+      this.input()?.nativeElement.focus();
+      return;
+    }
     this.question.set('');
     this.ask(text);
   }
