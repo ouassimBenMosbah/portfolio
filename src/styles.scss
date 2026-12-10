@@ -1,16 +1,30 @@
-// Tokens from the mockup (see project memory / content/README.md).
+// "Composition en direct": colors carry meaning.
+// ink = written by me, --gen = text being generated, --highlight = what the AI receives (the prompt).
+// Fonts are self-hosted (see angular.json): Host Grotesk for everything, Martian Mono only for
+// machine text (prompt, streaming answer, dates and tech lists).
 :root {
-  --bg: #edeff3;
-  --surface: #ffffff;
-  --ink: #16213b;
+  --bg: #e6e9ef;
+  --ink: #101b36;
   --muted: #4a5470;
-  --line: #cdd3de;
-  --accent: #2743e0;
+  --line: #c3cad6;
+  --gen: #2743e0;
   --highlight: #ffd84d;
-  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
-  --font-display: 'Bricolage Grotesque', 'Atkinson Hyperlegible', system-ui, sans-serif;
-  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --on-highlight: #101b36;
+  --font-body: 'Host Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'Martian Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
+}
+
+// "Coulisses" (backstage) mode, switched from the home page: the whole page goes navy.
+:root.coulisses {
+  --bg: #0e1730;
+  --ink: #e9ecf4;
+  --muted: #aeb7cc;
+  --line: #34405f;
+  --gen: #8fa2ff;
+  color-scheme: dark;
 }
 
 *,
@@ -21,6 +35,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--muted) var(--bg);
+  accent-color: var(--gen);
 }
 
 body {
@@ -30,29 +46,51 @@ body {
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.55;
+  font-kerning: normal;
+  transition:
+    background-color 0.45s var(--ease-out),
+    color 0.45s var(--ease-out);
+}
+
+::selection {
+  background: var(--highlight);
+  color: var(--on-highlight);
+}
+
+input,
+textarea {
+  caret-color: var(--gen);
 }
 
 a {
-  color: var(--accent);
-  text-underline-offset: 0.15em;
+  color: inherit;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
 
   &:hover {
-    color: var(--ink);
+    color: var(--gen);
   }
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
+  outline: 2px solid var(--gen);
+  outline-offset: 3px;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  font-weight: 560;
   margin: 0;
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
 }
 
 img {
@@ -62,33 +100,29 @@ img {
 
 .page {
   width: 100%;
-  max-width: 52rem;
-  margin: 0 auto;
-  padding: 2.5rem var(--gutter);
+  max-width: 74rem;
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) 5rem;
 }
 
-.display {
-  font-weight: 800;
-  font-size: clamp(2.25rem, 5vw, 3.625rem);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  max-width: 18ch;
-}
-
+// Big titles stay light: the page is calm, the motion and the backstage mode carry the future.
+.display,
 .title {
-  font-weight: 800;
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 430;
+  font-size: clamp(2.5rem, 4.8vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  max-width: 17ch;
 }
 
 .section-title {
-  font-weight: 600;
-  font-size: 1.375rem;
-  margin: 2.5rem 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 560;
+  margin: 4rem 0 1.5rem;
 }
 
 .lead {
-  font-size: 1.1875rem;
-  max-width: 62ch;
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  max-width: 44ch;
   margin: 1.25rem 0;
 }
 
@@ -100,17 +134,24 @@ img {
   font-size: 0.9375rem;
 }
 
+.mono {
+  font-family: var(--font-mono);
+  font-stretch: 87%;
+  font-size: 0.875em;
+  font-variant-numeric: tabular-nums;
+}
+
 .stack {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 3.5rem;
 }
 
+// Blocks that answers insert in the conversation: a rule on top, no box.
 .card {
-  background: var(--surface);
-  border-radius: 1rem;
-  padding: 1.375rem 1.5rem;
   margin: 0;
+  padding: 1rem 0 0;
+  border-top: 2px solid var(--ink);
 }
 
 .card__title {
@@ -128,47 +169,48 @@ img {
 .button {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
-  padding: 0.625rem 1.25rem;
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
+  min-height: 3rem;
+  padding: 0.625rem 1.375rem;
+  border: 2px solid var(--ink);
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-weight: 700;
+  font-weight: 650;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color 0.2s ease-out,
+    border-color 0.2s ease-out,
+    color 0.2s ease-out;
 
   &:hover {
-    background: var(--surface);
-    color: var(--ink);
+    border-color: var(--gen);
+    color: var(--gen);
   }
 }
 
 .button--primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
+  background: var(--ink);
+  color: var(--bg);
 
   &:hover {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #ffffff;
+    background: var(--gen);
+    border-color: var(--gen);
+    color: var(--bg);
   }
 }
 
 input,
 textarea {
   font: inherit;
-  font-weight: 400;
   color: var(--ink);
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: 0.625rem;
+  background: transparent;
+  border: 2px solid var(--line);
+  border-radius: 0;
   padding: 0.625rem 0.75rem;
 
   &:focus-visible {
-    border-color: var(--accent);
+    border-color: var(--gen);
   }
 }
 
@@ -191,12 +233,18 @@ textarea {
   top: -4rem;
   padding: 0.5rem 1rem;
   background: var(--ink);
-  color: #ffffff;
-  border-radius: 0.5rem;
+  color: var(--bg);
   z-index: 10;
 
   &:focus {
     top: 1rem;
-    color: #ffffff;
+    color: var(--bg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .button {
+    transition: none;
   }
 }

@@ -11,15 +11,25 @@ import { ProjectCard } from './project-card';
     <section class="page">
       <h1 class="title">{{ i18n.t(ui.projects.title) }}</h1>
       <p class="lead">{{ i18n.t(ui.projects.intro) }}</p>
-      <div class="stack">
+      <div class="stack projects">
         @for (project of projects; track project.id) {
           <app-project-card [project]="project" [detailed]="true" />
         }
       </div>
-      <p>
+      <p class="more">
         <a [href]="moreUrl">{{ i18n.t(ui.projects.more) }}</a>
       </p>
     </section>
+  `,
+  styles: `
+    .projects {
+      margin-top: 3.5rem;
+      gap: 5rem;
+    }
+    .more {
+      margin-top: 4rem;
+      font-weight: 600;
+    }
   `,
 })
 export class ProjectsPage {

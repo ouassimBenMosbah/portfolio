@@ -11,10 +11,10 @@
   <ol class="timeline">
     @for (exp of experiences; track exp.id) {
       <li class="timeline__item">
-        <p class="timeline__when">{{ period(exp) }}</p>
-        <div class="card">
-          <h3 class="card__title">{{ i18n.t(exp.role) }}, {{ exp.company }}</h3>
-          <p class="muted small">{{ exp.location }}</p>
+        <p class="timeline__when mono">{{ period(exp) }}</p>
+        <div class="timeline__body">
+          <h3 class="timeline__title">{{ i18n.t(exp.role) }}, {{ exp.company }}</h3>
+          <p class="muted">{{ exp.location }}</p>
           <ul>
             @for (mission of exp.missions; track $index) {
               <li>{{ i18n.t(mission) }}</li>
@@ -25,8 +25,11 @@
               </li>
             }
           </ul>
-          <p class="small">
-            <span class="muted">{{ i18n.t(ui.resume.stack) }} :</span> {{ exp.tech.join(', ') }}
+          <p class="tech mono">
+            <span class="visually-hidden">{{ i18n.t(ui.resume.stack) }} :</span>
+            @for (t of exp.tech; track t) {
+              <span>{{ t }}</span>
+            }
           </p>
         </div>
       </li>
@@ -37,9 +40,9 @@
   <ol class="timeline">
     @for (item of education; track item.id) {
       <li class="timeline__item">
-        <p class="timeline__when">{{ item.startYear }} – {{ item.endYear }}</p>
-        <div>
-          <h3 class="card__title">{{ i18n.t(item.degree) }}</h3>
+        <p class="timeline__when mono">{{ item.startYear }} – {{ item.endYear }}</p>
+        <div class="timeline__body">
+          <h3 class="timeline__title timeline__title--small">{{ i18n.t(item.degree) }}</h3>
           <p class="muted">{{ item.school }}</p>
         </div>
       </li>
