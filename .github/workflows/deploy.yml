@@ -1,34 +1,56 @@
+name: Deploy to VPS
+
+# Manual run (Actions tab > Deploy to VPS > Run workflow) or a version tag (git tag v2.0.0 && git push --tags).
 on:
+  workflow_dispatch:
   push:
-    tags:
-      - "v*" # Triggers when a version tag (eg: v1.0.0) is pushed.
-name: 🚀 Deploy website on tag push to OVH FTP
+    tags: ['v*']
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
 jobs:
-  web-deploy:
-    name: 🎉 Deploy
+  deploy:
     runs-on: ubuntu-latest
+    environment: production
     steps:
-      - name: 🚚 Get latest code
-        uses: actions/checkout@v4
-
-      - name: Use Node.js 18
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: "18"
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run test:ci
+      - run: npm run build
 
-      - name: Install Yarn
-        run: corepack enable && corepack prepare yarn@4.5.0 --activate
-
-      - name: 🔨 Build Project
+      - name: SSH setup
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
         run: |
-          yarn
-          yarn build --configuration production
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
 
-      - name: Deploy to FTP server
-        uses: SamKirkland/FTP-Deploy-Action@4.3.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: dist/
-          server-dir: /www/
+      - name: Upload release
+        env:
+          TARGET: ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}
+        run: |
+          REL="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
+          echo "REL=$REL" >> "$GITHUB_ENV"
+          rsync -az --delete dist/portfolio/ "$TARGET:portfolio/releases/$REL/"
+
+      - name: Write server environment
+        env:
+          TARGET: ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        # The key goes through stdin, never on a command line or in the logs.
+        run: |
+          printf 'ANTHROPIC_API_KEY=%s\n' "$ANTHROPIC_API_KEY" \
+            | ssh "$TARGET" 'umask 077 && cat > portfolio/shared/.env'
+
+      - name: Switch, restart, health check (rolls back on failure)
+        env:
+          TARGET: ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}
+        run: ssh "$TARGET" "bash -s -- $REL" < deploy/remote-release.sh

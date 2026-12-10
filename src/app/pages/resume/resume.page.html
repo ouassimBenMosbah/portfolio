@@ -1,0 +1,93 @@
+<section class="page">
+  <div class="heading-row">
+    <h1 class="title">{{ i18n.t(ui.resume.title) }}</h1>
+    @if (pdf(); as href) {
+      <a class="button button--primary" [href]="href" download>{{ i18n.t(ui.resume.download) }}</a>
+    }
+  </div>
+  <p class="lead">{{ i18n.t(profile.summary) }}</p>
+
+  <h2 class="section-title">{{ i18n.t(ui.resume.experience) }}</h2>
+  <ol class="timeline">
+    @for (exp of experiences; track exp.id) {
+      <li class="timeline__item">
+        <p class="timeline__when">{{ period(exp) }}</p>
+        <div class="card">
+          <h3 class="card__title">{{ i18n.t(exp.role) }}, {{ exp.company }}</h3>
+          <p class="muted small">{{ exp.location }}</p>
+          <ul>
+            @for (mission of exp.missions; track $index) {
+              <li>{{ i18n.t(mission) }}</li>
+            }
+            @for (achievement of exp.achievements; track $index) {
+              <li>
+                <strong>{{ i18n.t(achievement) }}</strong>
+              </li>
+            }
+          </ul>
+          <p class="small">
+            <span class="muted">{{ i18n.t(ui.resume.stack) }} :</span> {{ exp.tech.join(', ') }}
+          </p>
+        </div>
+      </li>
+    }
+  </ol>
+
+  <h2 class="section-title">{{ i18n.t(ui.resume.education) }}</h2>
+  <ol class="timeline">
+    @for (item of education; track item.id) {
+      <li class="timeline__item">
+        <p class="timeline__when">{{ item.startYear }} – {{ item.endYear }}</p>
+        <div>
+          <h3 class="card__title">{{ i18n.t(item.degree) }}</h3>
+          <p class="muted">{{ item.school }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+
+  <div class="facts">
+    <section>
+      <h2 class="section-title">{{ i18n.t(ui.resume.skills) }}</h2>
+      <dl>
+        @for (group of skills; track group.id) {
+          <dt>{{ i18n.t(group.label) }}</dt>
+          <dd>
+            @for (skill of group.items; track skill.name; let last = $last) {
+              {{ skill.name }}{{ last ? '' : ', ' }}
+            }
+          </dd>
+        }
+      </dl>
+    </section>
+    <section>
+      <h2 class="section-title">{{ i18n.t(ui.resume.languages) }}</h2>
+      <ul class="plain">
+        @for (language of profile.languages; track $index) {
+          <li>
+            <strong>{{ i18n.t(language.name) }}</strong> : {{ i18n.t(language.level) }}
+            @if (language.certification) {
+              ({{ language.certification }})
+            }
+          </li>
+        }
+      </ul>
+      @if (profile.strengths?.length) {
+        <h2 class="section-title">{{ i18n.t(ui.resume.strengths) }}</h2>
+        <ul class="plain">
+          @for (s of profile.strengths; track $index) {
+            <li>{{ i18n.t(s) }}</li>
+          }
+        </ul>
+      }
+      @if (profile.interests?.length) {
+        <h2 class="section-title">{{ i18n.t(ui.resume.interests) }}</h2>
+        <ul class="plain">
+          @for (s of profile.interests; track $index) {
+            <li>{{ i18n.t(s) }}</li>
+          }
+        </ul>
+      }
+    </section>
+  </div>
+</section>

@@ -1,27 +1,43 @@
 # Portfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.1.2.
+Site de Ouassim Ben Mosbah : Angular 22 avec rendu serveur (Node/Express), en français et en anglais.
 
-## Development server
+## Structure
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- `content/` : la seule source de vérité (profil, expériences, projets…), en JSON bilingue. Voir `content/README.md`.
+- `src/app/content/` : lecture et types des données.
+- `src/app/i18n/` : libellés d'interface FR/EN et gestion de la langue (`/fr/...`, `/en/...`).
+- `src/app/layout/` : en-tête, pied de page, balises SEO (titre, description, `hreflang`, canonical).
+- `src/app/pages/` : accueil, CV, projets, contact, page introuvable.
+- `src/app/chat/` : le prompt (construit depuis `content/`, identique côté serveur et dans « Voir le prompt »), le découpage des réponses en cartes, le service de conversation.
+- `src/server.ts` et `src/server/` : serveur Express et API `POST /api/chat` (Claude en streaming, validation, limites).
 
-## Code scaffolding
+L'accueil est rendu à chaque requête (il lit `?profil=`), les autres pages sont prérendues au build. Tout fonctionne sans JavaScript, sauf la conversation.
+Le formulaire de contact est un simple `POST` HTML vers Formcarry.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Commandes
 
-## Build
+```bash
+npm install
+npm start                  # dev sur http://localhost:4200
+npm run test:ci            # tests (Vitest)
+npm run build              # build + prérendu dans dist/portfolio
+npm run serve:ssr          # sert le build sur http://localhost:4000
+npm run validate:content   # valide content/*.json (pip install jsonschema)
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/portfolio` directory.
+Les hôtes acceptés par le serveur sont listés dans `angular.json` (`security.allowedHosts`).
 
-## Running unit tests
+## Variables d'environnement (serveur)
 
-Run `ng test` to execute the unit tests via [Jest](https://jestjs.io/fr/).
+| Variable | Rôle | Défaut |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Clé de l'API Claude. Sans elle, `/api/chat` répond 503 et la page le dit. | aucune |
+| `CHAT_MODEL` | Modèle utilisé | `claude-opus-5-5` |
+| `CHAT_LIMIT_PER_IP` | Questions par visiteur toutes les 10 minutes | 8 |
+| `CHAT_LIMIT_PER_DAY` | Questions par jour pour tout le site (plafond de dépense) | 150 |
+| `PORT` | Port du serveur | 4000 |
 
-## Running end-to-end tests
+## Déploiement
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Sur le VPS, avec Caddy et un service systemd, via le workflow *Deploy to VPS* (manuel ou sur tag `v*`). Voir `deploy/README.md`.
