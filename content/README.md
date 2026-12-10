@@ -19,7 +19,7 @@ le site et l'agent doivent l'ignorer, jamais l'inventer.
 Validation : `pip install jsonschema && python3 scripts/validate_content.py` (schémas dans `schema/`).
 
 ## Sources extraites
-- `src/assets/images/resume_ouassim.pdf` (CV)
+- `public/assets/images/resume_ouassim.pdf` (CV)
 - `projects-fetcher.service.ts` (3 projets), `home-route.component.html` (accroche),
   `contact-information.component.html` (email, téléphone)
 
